@@ -1,0 +1,116 @@
+{
+  "trips": [
+    {
+      "city": {
+        "id": 1,
+        "city_name": "New York",
+        "state": "New York",
+        "state_abbreviation": "NY"
+      },
+      "stats": {
+        "price_range": 2,
+        "rating": 5,
+        "stops_count": 3
+      },
+      "description": "Lorem Ipsum",
+      "stops": [
+        {
+          "name": "Times Square",
+          "imageUrl": "assets/images/city-card-images/ny-times-square.jpg"
+        },
+        {
+          "name": "Empire State Building",
+          "imageUrl": "assets/images/city-card-images/ny-skyscraper.jpg"
+        },
+        {
+          "name": "Central Park",
+          "imageUrl": "assets/images/city-card-images/ny-centralpark.jpg"
+        }
+      ]
+    },
+    {
+      "city": {
+        "id": 2,
+        "city_name": "Las Vegas",
+        "state": "Nevada",
+        "state_abbreviation": "NV"
+      },
+      "stats": {
+        "price_range": 2,
+        "rating": 5,
+        "stops_count": 3
+      },
+      "description": "Lorem Ipsum",
+      "stops": [
+        {
+          "name": "The Strip",
+          "imageUrl": "assets/images/city-card-images/ny-times-square.jpg"
+        },
+        {
+          "name": "Fremont Street Experience",
+          "imageUrl": "assets/images/city-card-images/ny-skyscraper.jpg"
+        },
+        {
+          "name": "Sphere",
+          "imageUrl": "assets/images/city-card-images/ny-centralpark.jpg"
+        }
+      ]
+    },
+    {
+      "city": {
+        "id": 1,
+        "city_name": "New York",
+        "state": "New York",
+        "state_abbreviation": "NY"
+      },
+      "stats": {
+        "price_range": 2,
+        "rating": 5,
+        "stops_count": 3
+      },
+      "description": "Lorem Ipsum",
+      "stops": [
+        {
+          "name": "Times Square",
+          "imageUrl": "assets/images/city-card-images/ny-times-square.jpg"
+        },
+        {
+          "name": "Empire State Building",
+          "imageUrl": "assets/images/city-card-images/ny-skyscraper.jpg"
+        },
+        {
+          "name": "Central Park",
+          "imageUrl": "assets/images/city-card-images/ny-centralpark.jpg"
+        }
+      ]
+    },
+    {
+      "city": {
+        "id": 1,
+        "city_name": "New York",
+        "state": "New York",
+        "state_abbreviation": "NY"
+      },
+      "stats": {
+        "price_range": 2,
+        "rating": 5,
+        "stops_count": 3
+      },
+      "description": "Lorem Ipsum",
+      "stops": [
+        {
+          "name": "Times Square",
+          "imageUrl": "assets/images/city-card-images/ny-times-square.jpg"
+        },
+        {
+          "name": "Empire State Building",
+          "imageUrl": "assets/images/city-card-images/ny-skyscraper.jpg"
+        },
+        {
+          "name": "Central Park",
+          "imageUrl": "assets/images/city-card-images/ny-centralpark.jpg"
+        }
+      ]
+    }
+  ]
+}

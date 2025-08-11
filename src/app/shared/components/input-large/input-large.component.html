@@ -1,0 +1,8 @@
+<div class="flex w-full flex-col">
+  <label class="mb-1" *ngIf="inputLabel" [for]="idForLabel">{{ inputLabel }}</label>
+  <textarea
+    [id]="idForLabel"
+    [formControl]="inputFormControl"
+    class="w-full h-full rounded-md bg-bg-primary text-text-primary focus:outline-bg-action-primary p-4"
+  ></textarea>
+</div>

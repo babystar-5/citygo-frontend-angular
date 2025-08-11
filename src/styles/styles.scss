@@ -1,0 +1,83 @@
+@use "sass:map";
+@use "@angular/material" as mat;
+
+@use "./_themes.scss" as themes;
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@include mat.core();
+
+$result-blue-palette: mat.define-palette(themes.$blue-palette);
+$result-purple-palette: mat.define-palette(themes.$purple-palette);
+$result-red-palette: mat.define-palette(themes.$red-palette);
+
+$ang-mat-light-theme: mat.define-light-theme(
+  (
+    color: (
+      primary: $result-blue-palette,
+      accent: $result-purple-palette,
+      warn: $result-red-palette
+    ),
+    typography: mat.define-typography-config(),
+    density: 0
+  )
+);
+
+$ang-mat-dark-theme: mat.define-dark-theme(
+  (
+    color: (
+      primary: $result-blue-palette,
+      accent: $result-purple-palette,
+      warn: $result-red-palette
+    ),
+    typography: mat.define-typography-config(),
+    density: 0
+  )
+);
+
+body.light {
+  @include mat.all-component-themes($ang-mat-light-theme);
+}
+
+body.dark {
+  @include mat.all-component-themes($ang-mat-dark-theme);
+}
+
+// Google font, DM Sans
+.dm-sans-base {
+  font-style: normal;
+  font-weight: 500;
+  font-family: "DM Sans", sans-serif;
+  font-optical-sizing: auto;
+}
+
+body {
+  margin: 0;
+  @extend .dm-sans-base;
+}
+
+// TODO: fix me using the "save" commit
+a,
+label,
+input {
+  font-size: 1rem;
+}
+
+span {
+  @apply leading-none
+}
+
+body#index-body {
+  background-color: hsl(var(--twc-bg-primary));
+}
+
+.loading {
+  @apply animate-pulse bg-gray-400;
+}
+
+.mdc-form-field {
+  display: block !important;
+}
+

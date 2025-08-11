@@ -1,0 +1,98 @@
+<!-- Mobile navbar -->
+<ng-container *ngIf="isScreenSmall$ | async; else desktopNavbar">
+  <nav
+    class="light-gray fixed z-50 flex h-20 w-full items-center gap-4 bg-bg-secondary px-4 drop-shadow-md"
+    data-testid="navbar-mobile"
+  >
+    <a class="flex h-full w-40" [routerLink]="['/']">
+      <!-- Logo was generated using www.logo.com -->
+      <app-image-loadable
+        [imageUrl]="'assets/images/logo/png/logo-no-background.png'"
+        [fit]="'contain'"
+      ></app-image-loadable>
+    </a>
+    <div class="flex h-full w-full items-center px-2">
+      <app-city-search-bar class="w-full" (citySelected)="onCitySelected($event)" />
+    </div>
+    <a class="flex items-center" href="#">
+      <span class="material-icons text-[28px] leading-none text-text-primary">
+        person_outline
+      </span>
+    </a>
+    <button class="flex h-full w-16 items-center justify-center" (click)="toggleMenu()">
+      <span class="material-icons text-4xl leading-none text-text-primary">
+        {{ isMenuOpen ? "close" : "menu" }}
+      </span>
+    </button>
+  </nav>
+  <!-- TODO: Implement full mobile menu -->
+  <div
+    *ngIf="isMenuOpen"
+    id="dropdown"
+    class="h-screen w-full overflow-hidden bg-bg-secondary pr-4 pt-24"
+  >
+    <ul class="flex h-full w-full flex-col gap-4">
+      <li>
+        <a class="text-3xl font-bold" [routerLink]="['/']">Home</a>
+      </li>
+      <li>
+        <a class="text-3xl font-bold" href="#">Login</a>
+      </li>
+      <li>
+        <a class="text-3xl font-bold" [routerLink]="['/createTrip']">Create Trip</a>
+      </li>
+    </ul>
+    <!-- <div class="mt-24">
+      <p>This feature is not yet available</p>
+    </div> -->
+  </div>
+</ng-container>
+<!-- Desktop navbar -->
+<ng-template #desktopNavbar>
+  <div
+    class="fixed z-50 flex h-20 w-full items-center justify-center bg-bg-secondary drop-shadow-md"
+  >
+    <nav
+      class="flex h-full w-full max-w-[1160px] items-center justify-between gap-8 px-4"
+    >
+      <div class="flex h-full flex-[2] justify-center">
+        <a class="flex h-full w-40" [routerLink]="['/']">
+          <!-- Logo was generated using www.logo.com -->
+          <app-image-loadable
+            [imageUrl]="'assets/images/logo/png/logo-no-background.png'"
+            [fit]="'contain'"
+          ></app-image-loadable>
+        </a>
+      </div>
+      <div class="flex h-full flex-[3] items-center">
+        <app-city-search-bar class="desktop" (citySelected)="onCitySelected($event)" />
+      </div>
+      <div class="flex h-full flex-[3] items-center justify-end gap-6 whitespace-nowrap">
+        <div class="flex h-full w-fit items-center gap-3">
+          <label class="leading-none text-text-primary" for="dark-mode-toggle"
+            >Dark Mode</label
+          >
+          <div class="mt-[0.2rem] flex h-full items-center">
+            <mat-slide-toggle
+              id="dark-mode-toggle"
+              [checked]="isDarkModeEnabled"
+              (change)="handleDarkModeToggle($event)"
+              [color]="toggleColor"
+            ></mat-slide-toggle>
+          </div>
+        </div>
+        <div
+          class="flex w-fit items-center justify-center gap-3 border-l-razor-thin !border-border pl-6"
+        >
+          <!-- TODO: Conditionally render links depending on if user is logged in already -->
+          <a class="whitespace-nowrap" href="#">Create Trip</a>
+          <a
+            class="rounded-3xl bg-bg-action-primary px-8 py-2 !text-text-action-primary"
+            href="#"
+            >Login</a
+          >
+        </div>
+      </div>
+    </nav>
+  </div>
+</ng-template>

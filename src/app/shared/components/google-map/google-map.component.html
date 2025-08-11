@@ -1,0 +1,11 @@
+<div class="flex h-full w-full">
+  <google-map
+    class="h-full w-full"
+    [center]="center!.location"
+    [zoom]="zoom"
+    width="100%"
+    height="100%"
+  >
+    <map-marker *ngFor="let marker of markers" [position]="marker.location"></map-marker>
+  </google-map>
+</div>
